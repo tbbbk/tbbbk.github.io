@@ -19,7 +19,7 @@ function playSound() {
     }
 }
 
-/* The three photos are a three-armed Bernoulli bandit.
+/* The photos are a Bernoulli bandit, one arm per photo.
    Each visit shuffles the means; a click pulls an arm and may pay out an egg. */
 document.addEventListener('DOMContentLoaded', function () {
     var arms = Array.prototype.slice.call(document.querySelectorAll('.arm'));
@@ -27,8 +27,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var hint = document.getElementById('banditHint');
     if (!arms.length || !stat || !hint) return;
 
-    var MEANS = [0.2, 0.5, 0.8];
-    var REVEAL_AFTER = 8;
+    var K = arms.length;
+    var MEANS = arms.map(function (_, k) { return Math.round((2 * k + 1) / (2 * K) * 10) / 10; });
+    var REVEAL_AFTER = 2 * K;
+    var WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+    var INVITE = 'A ' + (WORDS[K] || K) + '-armed bandit. Click a photo to pull.';
     var means, best, pulls, eggs, regret, revealed;
 
     function deal() {
@@ -43,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
             arm.removeAttribute('data-mean');
             arm.classList.remove('best');
         });
-        hint.textContent = 'A three-armed bandit. Click a photo to pull.';
+        hint.textContent = INVITE;
         render();
     }
 

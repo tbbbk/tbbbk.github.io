@@ -34,11 +34,17 @@
             </div>
             <div class="bandit">
                 <div class="arms">
-                    <button class="arm" type="button" aria-label="Pull arm 1"><span class="print"><img src="assets/images/photo-1.jpg" alt="Photo of Bingkui Tong" width="720" height="960"></span></button>
-                    <button class="arm" type="button" aria-label="Pull arm 2"><span class="print"><img src="assets/images/photo-2.jpg" alt="Photo of Bingkui Tong" width="719" height="960"></span></button>
-                    <button class="arm" type="button" aria-label="Pull arm 3"><span class="print"><img src="assets/images/photo-3.jpg" alt="Photo of Bingkui Tong" width="720" height="960"></span></button>
+                    <div class="row">
+                        <button class="arm" type="button" aria-label="Pull arm 1" style="--tilt: -6deg; --drop: 0.4rem; z-index: 1;"><span class="print"><img src="assets/images/photo-1.jpg" alt="Photo of Bingkui Tong" width="720" height="960"></span></button>
+                        <button class="arm" type="button" aria-label="Pull arm 2" style="--tilt: 2deg; --drop: -0.5rem; z-index: 2;"><span class="print"><img src="assets/images/photo-5.jpg" alt="Photo of Bingkui Tong" width="720" height="960"></span></button>
+                        <button class="arm" type="button" aria-label="Pull arm 3" style="--tilt: 7deg; --drop: 0.6rem; z-index: 3;"><span class="print"><img src="assets/images/photo-3.jpg" alt="Photo of Bingkui Tong" width="720" height="960"></span></button>
+                    </div>
+                    <div class="row">
+                        <button class="arm" type="button" aria-label="Pull arm 4" style="--tilt: -4deg; --drop: 0.2rem; z-index: 4;"><span class="print"><img src="assets/images/photo-4.jpg" alt="Photo of Bingkui Tong" width="720" height="960" style="object-position: 50% 55%;"></span></button>
+                        <button class="arm" type="button" aria-label="Pull arm 5" style="--tilt: 5deg; --drop: -0.2rem; z-index: 5;"><span class="print"><img src="assets/images/photo-6.jpg" alt="Photo of Bingkui Tong" width="720" height="960"></span></button>
+                    </div>
                 </div>
-                <p class="bandit-hint" id="banditHint">A three-armed bandit. Click a photo to pull.</p>
+                <p class="bandit-hint" id="banditHint">A five-armed bandit. Click a photo to pull.</p>
                 <p class="bandit-stat" id="banditStat" aria-live="polite"></p>
             </div>
         </div>

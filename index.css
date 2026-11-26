@@ -123,32 +123,27 @@ h1.name {
 
 /* ---------- the three-armed bandit ---------- */
 .bandit { text-align: center; }
-.arms {
-    display: flex;
-    justify-content: center;
-    padding: 1rem 0.5rem 1.6rem;
-}
+.arms { padding: 1rem 0.5rem 1.4rem; }
+.row { display: flex; justify-content: center; }
+.row + .row { margin-top: -2.3rem; }
 .arm {
     position: relative;
-    width: 9.4rem;
+    width: 8.2rem;
     padding: 0;
     border: 0;
     background: none;
     cursor: pointer;
-    rotate: var(--tilt);
-    translate: 0 var(--drop);
+    rotate: var(--tilt, 0deg);
+    translate: 0 var(--drop, 0rem);
     transition: rotate 0.25s ease, translate 0.25s ease, scale 0.25s ease;
     -webkit-tap-highlight-color: transparent;
 }
-.arm + .arm { margin-left: -1.5rem; }
-.arm:nth-child(1) { --tilt: -6deg; --drop: 0.4rem;  z-index: 1; }
-.arm:nth-child(2) { --tilt: 2deg;  --drop: -0.5rem; z-index: 2; }
-.arm:nth-child(3) { --tilt: 7deg;  --drop: 0.7rem;  z-index: 3; }
+.arm + .arm { margin-left: -1.3rem; }
 .arm:hover, .arm:focus-visible {
     rotate: 0deg;
-    translate: 0 calc(var(--drop) - 0.5rem);
-    scale: 1.04;
-    z-index: 5;
+    translate: 0 calc(var(--drop, 0rem) - 0.5rem);
+    scale: 1.05;
+    z-index: 9 !important;
     outline: none;
 }
 .print {
@@ -209,8 +204,9 @@ h1.name {
     content: attr(data-mean);
     position: absolute;
     left: 50%;
-    bottom: -0.55rem;
+    top: -0.55rem;
     transform: translateX(-50%);
+    z-index: 1;
     padding: 0.05rem 0.5rem;
     border-radius: 1rem;
     background: var(--hi);
@@ -326,8 +322,8 @@ iframe { display: block; width: 100%; height: 85%; border: none; }
     #page { padding: 3rem 1.4rem 2.5rem; }
     #profile { grid-template-columns: 1fr; row-gap: 2.2rem; margin-bottom: 3.5rem; }
     .bandit { justify-self: start; text-align: left; }
-    .arms { justify-content: flex-start; padding-left: 0.6rem; }
-    .arm { width: min(9.4rem, 29vw); }
+    .arms { display: inline-block; padding-left: 0.6rem; }
+    .arm { width: min(8.2rem, 29vw); }
     .arm + .arm { margin-left: -1.1rem; }
     #introduction, #news, #miscellaneous { grid-template-columns: 1fr; row-gap: 0.7rem; margin-bottom: 2.8rem; }
     #introduction > *, #news > *, #miscellaneous > *,
