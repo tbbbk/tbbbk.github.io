@@ -6,6 +6,9 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Bingkui Tong's Homepage</title>
     <link rel="icon" href="assets/images/Splatoon3_Golden_Egg_icon.svg" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&display=swap">
     <link rel="stylesheet" href="index.css">
 	<script type="text/javascript" src="index.js"></script>
 </head>
@@ -13,23 +16,30 @@
     <div id="page">
 
         <div id="profile">
-            <div class="image">
-                <img src="assets/images/profile.jpg" alt="Bingkui Tong">
-            </div>
             <div class="text">
-                <p style="font-size: 40px;">
-                    Bingkui Tong 童柄魁 
-                    <span onclick="playSound()" style="font-size: 30px; cursor: pointer; margin-left: 10px;">🔊</span>
+                <h1 class="name">Bingkui Tong</h1>
+                <p class="aka">
+                    <span class="name-zh" lang="zh">童柄魁</span>
+                    <button class="listen" type="button" onclick="playSound()" aria-label="Hear how the name is pronounced">listen <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
                 </p>
-                <audio  id="sound" src="assets/audios/tbk.mp3"></audio>
-                <p style="font-size: 25px;">PhD Student@MBZUAI</p>
-                <p style="font-size: 25px;">[first name] [last name] [at] gmail [dot] com</p>
-                <p style="font-size: 25px;">
-                    <!-- [<a href="#" onclick="showModal()">CV</a>] |  -->
-                    [<a href="https://www.linkedin.com/in/bingkui-tong-a833a3340/">LinkedIn</a>] |
-                    [<a href="https://scholar.google.com/citations?user=2ocssHcAAAAJ&hl=en">Google Scholar</a>] |
-                    [<a href="https://github.com/tbbbk">GitHub</a>] 
+                <audio id="sound" src="assets/audios/tbk.mp3"></audio>
+                <p class="role">PhD Student @ MBZUAI</p>
+                <p class="meta">[first name] [last name] [at] gmail [dot] com</p>
+                <p class="links">
+                    <!-- <a href="#" onclick="showModal()">CV</a> -->
+                    <a href="https://www.linkedin.com/in/bingkui-tong-a833a3340/">LinkedIn</a>
+                    <a href="https://scholar.google.com/citations?user=2ocssHcAAAAJ&hl=en">Google Scholar</a>
+                    <a href="https://github.com/tbbbk">GitHub</a>
                 </p>
+            </div>
+            <div class="bandit">
+                <div class="arms">
+                    <button class="arm" type="button" aria-label="Pull arm 1"><span class="print"><img src="assets/images/photo-1.jpg" alt="Photo of Bingkui Tong" width="720" height="960"></span></button>
+                    <button class="arm" type="button" aria-label="Pull arm 2"><span class="print"><img src="assets/images/photo-2.jpg" alt="Photo of Bingkui Tong" width="719" height="960"></span></button>
+                    <button class="arm" type="button" aria-label="Pull arm 3"><span class="print"><img src="assets/images/photo-3.jpg" alt="Photo of Bingkui Tong" width="720" height="960"></span></button>
+                </div>
+                <p class="bandit-hint" id="banditHint">A three-armed bandit. Click a photo to pull.</p>
+                <p class="bandit-stat" id="banditStat" aria-live="polite"></p>
             </div>
         </div>
 
@@ -48,19 +58,19 @@
 
         <div id="news">
             <h1>News</h1>
-            <ul>
-                <li>[2026/10] <a href="https://arxiv.org/abs/2610.13407">PC-LinUCB</a> is available now.</li>
-                <li>[2026/06] <a href="https://arxiv.org/abs/2604.02867">HairOrbit</a> is accepted by ECCV 2026.</li>
-                <li>[2026/05] <a href="https://arxiv.org/abs/2605.20854">Regret analysis for ReMax</a> is available now.</li>
-                <li>[2026/04] <a href="https://arxiv.org/pdf/2512.15647">HALD</a> is accepted by ICML 2026.</li>
-                <li>[2025/10] <a href="https://github.com/maifoundations/LayerCD">LayerCD</a> is accepted by NeurIPS 2025 workshop <a href="https://marworkshop.github.io/neurips25/">MAR</a>.</li>
-                <li>[2025/09] <a href="https://arxiv.org/abs/2509.09658">HumbleBench</a> is available now. (finally...) </li>
-                <li>[2025/06] <a href="https://github.com/maifoundations/GCoT">GCoT</a> has been accepted to ICCV 2025 as a Highlight. </li>
-                <li>[2025/03] Win a kaggle silver medal🥈 at the <a href="https://www.kaggle.com/competitions/wsdm-cup-multilingual-chatbot-arena/overview">WSDM Cup - Multilingual Chatbot Arena</a>.</li>
-                <li>[2024/09] <a href="https://github.com/scu-zjz/IMDLBenCo">IMDLBenCo</a> has been accepted to NeurIPS 2024 as a Spotlight.</li>
-                <li>[2024/07] Attended the International Summer School at <a href="https://www.polyu.edu.hk/en/">Hong Kong Polytechnic University</a>.</li>
-                <li>[2023/12] Awarded the prestigious <a href="https://baike.baidu.com/item/%E5%9C%8B%E5%AE%B6%E7%8D%8E%E5%AD%B8%E9%87%91/9693046">Chinese National Scholarship</a> (Top 0.2%, nationwide).</li>
-                <li>[2023/08] Awarded the National Third Prize in the “China Software Cup” College Student Software Design Competition.</li>
+            <ul class="dated">
+                <li><time datetime="2026-10">2026.10</time><span><a href="https://arxiv.org/abs/2610.13407">PC-LinUCB</a> is available now.</span></li>
+                <li><time datetime="2026-06">2026.06</time><span><a href="https://arxiv.org/abs/2604.02867">HairOrbit</a> is accepted by ECCV 2026.</span></li>
+                <li><time datetime="2026-05">2026.05</time><span><a href="https://arxiv.org/abs/2605.20854">Regret analysis for ReMax</a> is available now.</span></li>
+                <li><time datetime="2026-04">2026.04</time><span><a href="https://arxiv.org/pdf/2512.15647">HALD</a> is accepted by ICML 2026.</span></li>
+                <li><time datetime="2025-10">2025.10</time><span><a href="https://github.com/maifoundations/LayerCD">LayerCD</a> is accepted by NeurIPS 2025 workshop <a href="https://marworkshop.github.io/neurips25/">MAR</a>.</span></li>
+                <li><time datetime="2025-09">2025.09</time><span><a href="https://arxiv.org/abs/2509.09658">HumbleBench</a> is available now. (finally...)</span></li>
+                <li><time datetime="2025-06">2025.06</time><span><a href="https://github.com/maifoundations/GCoT">GCoT</a> has been accepted to ICCV 2025 as a Highlight.</span></li>
+                <li><time datetime="2025-03">2025.03</time><span>Win a kaggle silver medal🥈 at the <a href="https://www.kaggle.com/competitions/wsdm-cup-multilingual-chatbot-arena/overview">WSDM Cup - Multilingual Chatbot Arena</a>.</span></li>
+                <li><time datetime="2024-09">2024.09</time><span><a href="https://github.com/scu-zjz/IMDLBenCo">IMDLBenCo</a> has been accepted to NeurIPS 2024 as a Spotlight.</span></li>
+                <li><time datetime="2024-07">2024.07</time><span>Attended the International Summer School at <a href="https://www.polyu.edu.hk/en/">Hong Kong Polytechnic University</a>.</span></li>
+                <li><time datetime="2023-12">2023.12</time><span>Awarded the prestigious <a href="https://baike.baidu.com/item/%E5%9C%8B%E5%AE%B6%E7%8D%8E%E5%AD%B8%E9%87%91/9693046">Chinese National Scholarship</a> (Top 0.2%, nationwide).</span></li>
+                <li><time datetime="2023-08">2023.08</time><span>Awarded the National Third Prize in the “China Software Cup” College Student Software Design Competition.</span></li>
             </ul>
         </div>
 
@@ -71,10 +81,14 @@
                 <li><a href="./photos.html">Life photos</a></li>
             </ul>
         </div> -->
+
+        <footer>
+            <a href="https://info.flagcounter.com/xgv3" id="flagCounter">
+                <img src="https://s01.flagcounter.com/count/xgv3/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_0/pageviews_0/flags_0/percent_1/" alt="Flag Counter" border="0">
+            </a>
+        </footer>
     </div>
-    <a href="https://info.flagcounter.com/xgv3" id="flagCounter">
-        <img src="https://s01.flagcounter.com/count/xgv3/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_0/pageviews_0/flags_0/percent_1/" alt="Flag Counter" border="0">
-    </a>
+
 
 
     <div id="cvModalOverlay" onclick="hideModal()"></div>
